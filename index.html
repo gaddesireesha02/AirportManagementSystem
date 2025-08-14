@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Airport Management System</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; padding: 20px; }
+        h1 { text-align: center; }
+        form, table {
+            margin: auto;
+            width: 60%;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+        input, button {
+            padding: 10px;
+            width: 95%;
+            margin: 8px 0;
+        }
+        table { border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: center; }
+        th { background-color: #007bff; color: white; }
+    </style>
+    <script>
+        function validateForm() {
+            const name = document.forms["flightForm"]["name"].value;
+            const destination = document.forms["flightForm"]["destination"].value;
+            const time = document.forms["flightForm"]["time"].value;
+
+            if (!name || !destination || !time) {
+                alert("All fields are required!");
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+</head>
+<body>
+    <h1>Airport Management System</h1>
+
+    <form name="flightForm" action="addFlight" method="post" onsubmit="return validateForm()">
+        <input type="text" name="name" placeholder="Flight Name" />
+        <input type="text" name="destination" placeholder="Destination" />
+        <input type="text" name="time" placeholder="Departure Time (e.g. 10:30 AM)" />
+        <button type="submit">Add Flight</button>
+    </form>
+
+    <form action="viewFlights" method="get">
+        <button type="submit">View All Flights</button>
+    </form>
+</body>
+</html>
